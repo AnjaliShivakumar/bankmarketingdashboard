@@ -11,7 +11,7 @@ st.set_page_config(page_title="Strategic AI: Bank Lead Optimizer", layout="wide"
 @st.cache_data
 def load_and_model():
     # Ensure this path is correct for your machine
-    df = pd.read_csv(r"C:\Users\Admin\Downloads\bank+marketing\bank\bank-full.csv", sep=';')
+    df = pd.read_csv("bank-full.csv", sep=';')
     df = df.drop(columns=['duration']) # PREVENT LEAKAGE
     df['y'] = df['y'].map({'yes': 1, 'no': 0})
     df_final = pd.get_dummies(df, drop_first=True)
